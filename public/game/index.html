@@ -119,7 +119,7 @@ function zap(){
   if(best===st.bryce){ endGame(true); return; }
   if(best.immune){ st.pops.push({x:best.x,y:best.y-40,txt:CAT_LINES[Math.random()*CAT_LINES.length|0],life:60}); best.vx*=-1.5; best.vy*=-1.5; return; }
   st.people.splice(st.people.indexOf(best),1);
-  st.bots.push({x:best.x,y:best.y,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,dog:best.k==='dog',hat:best.k==='hat',ph:0});
+  st.bots.push({x:best.x,y:best.y,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,dog:best.k==='dog',k:best.k,ph:0});
   st.score++; st.by[best.name]=(st.by[best.name]||0)+1;
   st.pops.push({x:best.x,y:best.y-44,txt:best.pop,life:50});
   $('score').textContent=st.score; breakdown();
@@ -155,7 +155,7 @@ function step(){
     if(f.x<20||f.x>W-20) f.vx*=-1; if(f.y<56||f.y>H-16) f.vy*=-1;
     f.x=Math.max(20,Math.min(W-20,f.x)); f.y=Math.max(56,Math.min(H-16,f.y));
   }
-  for(const b of s.bots){ b.x+=b.vx; b.y+=b.vy; b.ph+=.1; if(b.x<16||b.x>W-16) b.vx*=-1; if(b.y<30||b.y>H-12) b.vy*=-1; }
+  for(const b of s.bots){ b.x+=b.vx; b.y+=b.vy; b.ph+=.16; if(b.x<16||b.x>W-16) b.vx*=-1; if(b.y<30||b.y>H-12) b.vy*=-1; }
   if(s.bryce){ const b=s.bryce; b.x+=b.vx; b.y+=Math.sin(b.ph*0.1)*1.2; b.ph+=b.vx*0.25; if(b.x>W+40){ b.x=-30; } }
   // respawn
   if(!s.over && s.people.filter(p=>!p.immune).length<7){ s.spawn--; if(s.spawn<=0){ spawn(); s.spawn=40; } }
@@ -202,6 +202,38 @@ function robot(x,y,s,eyes,arrow){
   ctx.fillStyle=C.field;
   ctx.beginPath(); ctx.arc(x-8*s,y-2*s,(eyes||4.5)*s,0,7); ctx.arc(x+8*s,y-2*s,(eyes||4.5)*s,0,7); ctx.fill();
 }
+function botPerson(b){
+  // converted human: Successor head on a boxy body with stiff robot arms and legs
+  const x=b.x, y=b.y, sw=Math.sin(b.ph)*6, bob=Math.abs(Math.sin(b.ph))*1.5;
+  ctx.strokeStyle=C.ink; ctx.lineWidth=3; ctx.lineCap='square';
+  ctx.beginPath();
+  ctx.moveTo(x-4,y-2); ctx.lineTo(x-4-sw*0.6,y+12); ctx.lineTo(x-8-sw*0.6,y+12);   // left leg + foot
+  ctx.moveTo(x+4,y-2); ctx.lineTo(x+4+sw*0.6,y+12); ctx.lineTo(x+8+sw*0.6,y+12);   // right leg + foot
+  ctx.moveTo(x-7,y-14); ctx.lineTo(x-14,y-9+sw*0.7); ctx.lineTo(x-14,y-3+sw*0.7);  // left arm, elbow down
+  ctx.moveTo(x+7,y-14); ctx.lineTo(x+14,y-9-sw*0.7); ctx.lineTo(x+14,y-3-sw*0.7);  // right arm
+  ctx.stroke();
+  ctx.fillStyle=C.ink; ctx.beginPath(); ctx.roundRect(x-7,y-17-bob,14,16,3); ctx.fill();  // torso
+  ctx.fillStyle=C.field; ctx.fillRect(x-3,y-12-bob,6,2);                                   // chest light
+  robot(x,y-29-bob,.36,4,true);
+  const hy=y-29-bob-8.3;
+  if(b.k==='hat'){ ctx.fillStyle='#F2B705'; ctx.beginPath(); ctx.roundRect(x-10,hy-3,20,5,2); ctx.fill(); }
+  if(b.k==='exec'){ ctx.fillStyle=C.signal; ctx.beginPath(); ctx.moveTo(x,y-16-bob); ctx.lineTo(x-2,y-8-bob); ctx.lineTo(x,y-5-bob); ctx.lineTo(x+2,y-8-bob); ctx.fill(); }
+  if(b.k==='chef'){ ctx.fillStyle=C.ink; ctx.fillRect(x+10,hy-8,8,6); ctx.beginPath(); ctx.arc(x+14,hy-9,5,0,7); ctx.fill(); }
+  if(b.k==='jog'){ ctx.fillStyle=C.signal; ctx.fillRect(x-9,hy+3,18,3); }
+  if(b.k==='dj'){ ctx.fillStyle=C.muted; ctx.fillRect(x-12,hy+5,4,7); ctx.fillRect(x+8,hy+5,4,7); }
+}
+function botDog(b){
+  // converted dog: boxy body, four stiff legs, Successor head, antenna tail
+  const x=b.x, y=b.y, sw=Math.sin(b.ph*1.3)*4, dir=b.vx>=0?1:-1;
+  ctx.strokeStyle=C.ink; ctx.lineWidth=3; ctx.lineCap='square';
+  ctx.beginPath();
+  ctx.moveTo(x-8,y+4); ctx.lineTo(x-8-sw,y+13); ctx.moveTo(x-3,y+4); ctx.lineTo(x-3+sw,y+13);
+  ctx.moveTo(x+4,y+4); ctx.lineTo(x+4-sw,y+13); ctx.moveTo(x+9,y+4); ctx.lineTo(x+9+sw,y+13);
+  ctx.moveTo(x-dir*12,y-4); ctx.lineTo(x-dir*18,y-13+Math.sin(b.ph*3)*3);   // wagging tail
+  ctx.stroke();
+  ctx.fillStyle=C.ink; ctx.beginPath(); ctx.roundRect(x-13,y-6,26,11,3); ctx.fill();
+  robot(x+dir*15,y-12,.3,4,true);
+}
 function bryce(b){
   stick({x:b.x,y:b.y,ph:b.ph,k:'exec'});
   ctx.fillStyle=C.signal; ctx.font='600 12px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillText('BRYCE',b.x,b.y-44);
@@ -213,9 +245,7 @@ function draw(){
   for(let gx=40;gx<W;gx+=40){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.globalAlpha=.35; ctx.stroke(); }
   for(let gy=40;gy<H;gy+=40){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
   ctx.globalAlpha=1;
-  for(const b of st.bots){ robot(b.x,b.y+Math.sin(b.ph)*1.5,b.dog?.36:.42,4,true);
-    if(b.dog){ ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(b.x-6,b.y+10); ctx.lineTo(b.x-6,b.y+16); ctx.moveTo(b.x+6,b.y+10); ctx.lineTo(b.x+6,b.y+16); ctx.stroke(); }
-    if(b.hat){ ctx.fillStyle='#F2B705'; ctx.fillRect(b.x-12,b.y-12,24,4); } }
+  for(const b of st.bots){ if(b.dog) botDog(b); else botPerson(b); }
   for(const f of st.people){ if(f.k==='dog') quad(f,false); else if(f.k==='cat') quad(f,true); else stick(f); }
   if(st.bryce) bryce(st.bryce);
   // range ring
