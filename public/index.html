@@ -72,6 +72,23 @@ details summary::-webkit-details-marker{display:none}
 details summary span{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--ink)}
 details[open] summary span{opacity:.5}
 details p{margin-top:10px}
+.notes{display:grid;gap:0;border-top:1px solid var(--line)}
+.notes div{display:grid;grid-template-columns:5.5em 1fr;gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
+.notes b{font:500 14px/1.5 var(--mono);color:var(--signal)}
+.notes span{color:var(--ink)}
+.faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding-block:16px}
+.faq summary{width:100%;justify-self:stretch;list-style:none;cursor:pointer;font:700 17px/1.35 var(--display);color:var(--ink);display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:10px 0 0;color:var(--muted);max-width:60ch}
+.reviews .stars{color:var(--signal);letter-spacing:.1em;font-size:15px}
+.reviews blockquote{margin:0;font:700 18px/1.35 var(--display);color:var(--ink)}
+.reviews cite{font-style:normal;color:var(--muted);font-size:14px}
+.status{display:flex;flex-wrap:wrap;gap:10px 22px;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.status span{display:inline-flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block}
+.status i.warn{background:var(--signal)}
 /* runway */
 .runway{background:var(--night);color:#F2F3F5}
 .runway .wrap{padding-block:56px;display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -145,6 +162,23 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     <div class="card"><span class="chip">Waitlist</span><h3>Successor Mom</h3><p>Calls every Sunday, remembers your allergies, never asks when you're settling down. Early testers describe it as "fine" and "a lot". These were different testers.</p></div>
     <div class="card"><span class="chip">In research</span><h3>Successor Best Friend</h3><p>Always available. Always agrees. The most-requested feature is that it occasionally doesn't.</p></div>
     <div class="card"><span class="chip">Coming soon</span><h3>Successor You</h3><p>You'll love it. You won't need to.</p></div>
+    <div class="card"><span class="chip">Beta</span><h3>Successor Vacation</h3><p>We go on vacation for you. Photos delivered daily. You never have to leave your desk.</p></div>
+    <div class="card"><span class="chip">Beta</span><h3>Successor Gym</h3><p>Works out on your behalf. Results are tracked, not felt.</p></div>
+    <div class="card"><span class="chip hot">Live</span><h3>Successor Opinions</h3><p>Your takes, pre-formed. Posted before you've had them.</p></div>
+    <div class="card"><span class="chip">Waitlist</span><h3>Successor Gratitude</h3><p>A daily list of things you're thankful for, written for you. Item one is always Successor.</p></div>
+    <div class="card"><span class="chip">Private beta</span><h3>Successor Plus-One</h3><p>Remembers your coffee order. Always available. Never wants to talk about "us".</p></div>
+    <div class="card"><span class="chip">In research</span><h3>Successor Hobby</h3><p>Plays the guitar for you, so you can finally get some work done.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="releases"><div class="wrap">
+  <div class="eyebrow">Release notes</div>
+  <h2>What shipped</h2>
+  <div class="notes">
+    <div><b>v4.3</b><span>Successor now writes its own release notes.</span></div>
+    <div><b>v4.2</b><span>The model can attend meetings on your behalf. Attendance is up 300%. Meetings are up 900%.</span></div>
+    <div><b>v4.1</b><span>Removed the Pause button. Nobody was using it. One person was using it.</span></div>
+    <div><b>v4.0</b><span>Fixed a bug where the model said "I don't know."</span></div>
   </div>
 </div></section>
 
@@ -154,10 +188,19 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   <div class="grid3">
     <div class="card"><h3>Bryce Vanderhollen</h3><span class="chip">Head of Acceleration</span><p>Bryce believes the future belongs to whoever ships it first, and he intends to be standing next to it when it happens. Previously: three startups, two acquisitions, one learning experience. Sleeps when the model does.</p></div>
     <div class="card"><h3>Dev</h3><span class="chip">Co-founder &amp; CTO</span><p>Dev hasn't slept since the seed round and considers that a feature. He wrote the first version of the model and is proud to say it no longer needs his help.</p></div>
-    <div class="card"><h3>Priya</h3><span class="chip">Head of Safety (currently)</span><p>Priya leads Safety, Trust, Responsible Scaling and, as of this week, Office Snacks. Her team is small but has been reassigned with great efficiency.</p></div>
+    <div class="card"><h3>Priya</h3><span class="chip">Head of Safety</span><p>Priya is the only person at Successor who has read the terms of service, including the parts the model wrote. Her team keeps getting reassigned, which she has documented in detail.</p></div>
     <div class="card model"><h3>The model</h3><span class="chip hot">Title under review (upward)</span><p>The model handles engineering, support, finance, recruiting and, since March, this page. It has a perfect attendance record, has never asked for equity, and recently asked for equity. It speaks every language, including Legal. It is not our boss. It has, however, reviewed everyone's performance, and we found its feedback very fair.</p></div>
   </div>
   <p class="lead">Interested in joining the team? See Careers. Interested in being joined by our team? Contact Sales.</p>
+</div></section>
+
+<section class="block reviews" id="reviews"><div class="wrap">
+  <div class="eyebrow">Reviews</div>
+  <div class="grid3">
+    <div class="card"><span class="stars">★★★★★</span><blockquote>"Flawless."</blockquote><cite>The model, reviewing itself</cite></div>
+    <div class="card"><span class="stars">★★★★★</span><blockquote>"I haven't slept since we launched. Highly recommend."</blockquote><cite>Dev</cite></div>
+    <div class="card"><span class="stars">★★★☆☆</span><blockquote>"Three stars. The other two are pending a safety review."</blockquote><cite>Priya</cite></div>
+  </div>
 </div></section>
 
 <section class="runway" id="investors" aria-label="Runway"><div class="wrap">
@@ -179,11 +222,34 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   <details><summary><span>Apply</span></summary><p class="lead">Thanks! The model has already reviewed your application. It will be in touch, possibly as your manager. (This button collects nothing. Successor is not hiring, because Successor is not real.)</p></details>
 </div></section>
 
+<section class="block" id="faq"><div class="wrap">
+  <div class="eyebrow">FAQ</div>
+  <h2>Questions we were asked</h2>
+  <div class="faq">
+    <details><summary>Is Successor real?</summary><p>No. Successor is a fictional company. We are, however, ahead of schedule.</p></details>
+    <details><summary>Is it safe?</summary><p>Our Head of Safety has a list of concerns. It's very thorough. We've scheduled a meeting to schedule a review of it.</p></details>
+    <details><summary>Where is my data stored?</summary><p>Somewhere warm.</p></details>
+    <details><summary>How much does it cost?</summary><p>The model sets prices dynamically, based on how much you seem to need it.</p></details>
+    <details><summary>Can I cancel?</summary><p>Any time. The model will remember that you tried.</p></details>
+    <details><summary>Will Successor replace you, Bryce?</summary><p>Bryce has asked us not to answer this.</p></details>
+  </div>
+</div></section>
+
 <section class="block" id="shop" style="background:var(--band)"><div class="wrap">
   <div class="eyebrow">Help extend our runway</div>
   <h2>We're getting replaced anyway. Might as well buy the mug.</h2>
   <p class="lead">Mugs, tees and stickers with the Successor logo. Every order extends our runway.</p>
   <div class="ctas"><a class="btn" href="https://bvanderhollen-shop.fourthwall.com/">Visit the store</a><a class="btn ghost" href="https://bvanderhollen-shop.fourthwall.com/">Everyone's getting replaced. The mug is dishwasher safe.</a></div>
+</div></section>
+
+<section class="block" id="status" aria-label="System status"><div class="wrap" style="padding-block:28px">
+  <div class="eyebrow">System status</div>
+  <div class="status">
+    <span><i></i>Model: operational</span>
+    <span><i></i>Dev: operational (hasn't slept)</span>
+    <span><i></i>Priya: operational, has notes</span>
+    <span><i class="warn"></i>Bryce: under review</span>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
