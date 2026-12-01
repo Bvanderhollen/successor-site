@@ -5,22 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Successor: continuity for the age of AI. A satirical, fictional AI startup.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <title>Successor | Continuity for the age of AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: single centred column, full-width bands alternating paper / ink, like a real seed-stage AI landing page */
 :root{
-  --paper:#F2F3F5; --ink:#14161B; --night:#282C35; --muted:#5E636E; --line:#D9DCE1; --signal:#C2410C;
-  --band:#E6E8EC; --stub:#FBFBFC;
+  --paper:#1B1E25; --ink:#F2F3F5; --night:#0F1115; --muted:#9AA0AB; --line:#353A45; --signal:#F97316;
+  --band:#232731; --stub:#20242C; color-scheme:dark;
   --display:"Manrope",ui-sans-serif,system-ui,sans-serif;
   --body:"Inter",ui-sans-serif,system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#1B1E25; --ink:#F2F3F5; --night:#0F1115; --muted:#9AA0AB; --line:#353A45; --signal:#F97316; --band:#232731; --stub:#20242C; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#1B1E25; --ink:#F2F3F5; --night:#0F1115; --muted:#9AA0AB; --line:#353A45; --signal:#F97316; --band:#232731; --stub:#20242C; color-scheme:dark}
+/* Dark is the default; the toggle in the menu switches to light and is remembered */
+:root[data-theme="light"]{
+  --paper:#F2F3F5; --ink:#14161B; --night:#282C35; --muted:#5E636E; --line:#D9DCE1; --signal:#C2410C; --band:#E6E8EC; --stub:#FBFBFC; color-scheme:light}
+.theme-toggle{font:500 14px/1 var(--body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.theme-toggle:hover{color:var(--ink)} .theme-toggle:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 svg.logo{fill:currentColor;display:block;height:auto}
@@ -29,7 +31,7 @@ a{color:inherit}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
 header .brand{width:132px}
-nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:500}
+nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:500}
 nav a{text-decoration:none;color:var(--muted)} nav a:hover,nav a:focus-visible{color:var(--ink)}
 .btn{display:inline-block;font:600 14px/1 var(--body);padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;border:1px solid var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -96,7 +98,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
 </a>
   <nav aria-label="Main">
     <a href="#product">Product</a><a href="#team">Team</a><a href="#careers">Careers</a><a href="#investors">Investors</a><a href="https://bvanderhollen-shop.fourthwall.com/">Shop</a>
-  </nav>
+  <button type="button" class="theme-toggle" id="theme-toggle">Light mode</button></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -199,6 +201,18 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     document.getElementById('days').textContent = d;
   }
   tick(); setInterval(tick, 60000);
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle'), r=document.documentElement;
+  function label(){ b.textContent = r.dataset.theme==='light' ? 'Dark mode' : 'Light mode'; }
+  label();
+  b.addEventListener('click',function(){
+    if(r.dataset.theme==='light'){ delete r.dataset.theme; try{localStorage.removeItem('theme')}catch(e){} }
+    else { r.dataset.theme='light'; try{localStorage.setItem('theme','light')}catch(e){} }
+    label();
+  });
 })();
 </script>
 </body>
