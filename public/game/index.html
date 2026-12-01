@@ -172,14 +172,32 @@ function stick(f){
   ctx.moveTo(x,y-4); ctx.lineTo(x-sw,y+12); ctx.moveTo(x,y-4); ctx.lineTo(x+sw,y+12);
   ctx.moveTo(x,y-17); ctx.lineTo(x-9,y-9+sw*0.4); ctx.moveTo(x,y-17); ctx.lineTo(x+9,y-9-sw*0.4);
   ctx.stroke();
-  if(f.k==='exec'){ ctx.fillStyle=C.signal; ctx.beginPath(); ctx.moveTo(x,y-22); ctx.lineTo(x-2.5,y-12); ctx.lineTo(x,y-9); ctx.lineTo(x+2.5,y-12); ctx.fill();
-    ctx.fillStyle=C.muted; ctx.fillRect(x+7,y-10+sw*-0.4,11,8); }
-  if(f.k==='hat'){ ctx.fillStyle='#F2B705'; ctx.beginPath(); ctx.arc(x,y-32,8.5,Math.PI,0); ctx.fill(); ctx.fillRect(x-11,y-33,22,3); }
-  if(f.k==='jog'){ ctx.strokeStyle=C.signal; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x-8,y-33); ctx.lineTo(x+8,y-33); ctx.stroke(); }
-  if(f.k==='dj'){ ctx.strokeStyle=C.muted; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(x,y-31,10,Math.PI*1.1,Math.PI*1.9); ctx.stroke();
-    ctx.fillStyle=C.muted; ctx.fillRect(x-11,y-33,4,6); ctx.fillRect(x+7,y-33,4,6); }
-  if(f.k==='chef'){ ctx.fillStyle=C.ink; ctx.fillRect(x-6,y-46,12,9); ctx.beginPath(); ctx.arc(x,y-46,7,0,7); ctx.fill(); }
+  accessory(f.k, x, y-37, 7, y-30, {tieTop:y-22, tieBot:y-9, hand:[x+9,y-9-sw*0.4]});
 }
+// One set of accessories shared by people and their robot versions, so they match after a zap.
+// top = top of head, half = half head width, mid = head centre y.
+function accessory(k,x,top,half,mid,o){
+  if(k==='exec'){
+    const a=o.tieTop,b=o.tieBot,h=(b-a);
+    ctx.fillStyle=C.signal; ctx.beginPath(); ctx.moveTo(x,a); ctx.lineTo(x-2.5,a+h*0.75); ctx.lineTo(x,b); ctx.lineTo(x+2.5,a+h*0.75); ctx.fill();
+    ctx.fillStyle=C.muted; ctx.beginPath(); ctx.roundRect(o.hand[0]-1,o.hand[1]-1,11,8,1.5); ctx.fill();
+    ctx.fillRect(o.hand[0]+3,o.hand[1]-3,3,2);
+  }
+  if(k==='hat'){
+    ctx.fillStyle='#F2B705'; ctx.beginPath(); ctx.arc(x,top+4,half+2.5,Math.PI,0); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x-half-5,top+2.5,(half+5)*2,3,1.5); ctx.fill();
+    ctx.fillStyle='#C99400'; ctx.fillRect(x-1,top+4-half-2.5,2,half+2.5);
+  }
+  if(k==='jog'){ ctx.fillStyle=C.signal; ctx.fillRect(x-half-1,top+3,(half+1)*2,3); }
+  if(k==='dj'){
+    ctx.strokeStyle=C.muted; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(x,mid,half+3,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+    ctx.fillStyle=C.muted; ctx.beginPath(); ctx.roundRect(x-half-4,mid-3,4,7,1.5); ctx.roundRect(x+half,mid-3,4,7,1.5); ctx.fill();
+  }
+  if(k==='chef'){ ctx.fillStyle=C.ink; ctx.fillRect(x-6,top-9,12,10); ctx.beginPath(); ctx.arc(x-3,top-10,4.5,0,7); ctx.arc(x+3,top-10,4.5,0,7); ctx.arc(x,top-13,5,0,7); ctx.fill();
+    ctx.fillStyle=C.field; ctx.fillRect(x-6,top-1,12,1.2); }
+}
+// the Successor arrow, redrawn on top when a hat covers the robot's own arrow
+function topArrow(x,y){ ctx.fillStyle=C.ink; ctx.fillRect(x-1.2,y+3,2.4,4); ctx.beginPath(); ctx.moveTo(x-4,y+3); ctx.lineTo(x+4,y+3); ctx.lineTo(x,y-1); ctx.fill(); }
 function quad(f,cat){
   const x=f.x,y=f.y,sw=Math.sin(f.ph)*5, dir=f.vx>=0?1:-1;
   ctx.strokeStyle=C.ink; ctx.fillStyle=C.ink; ctx.lineWidth=3; ctx.lineCap='round';
@@ -216,15 +234,9 @@ function botPerson(b){
   ctx.fillStyle=C.field; ctx.fillRect(x-3,y-12-bob,6,2);                                   // chest light
   robot(x,y-29-bob,.36,4,true);
   const hy=y-29-bob-8.3;
-  if(b.k==='hat'){ // dome hard hat with a brim; the arrow pokes out through the top
-    ctx.fillStyle='#F2B705'; ctx.beginPath(); ctx.arc(x,hy+4,9.5,Math.PI,0); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(x-12,hy+2.5,24,3,1.5); ctx.fill();
-    ctx.fillStyle='#C99400'; ctx.fillRect(x-1,hy-5,2,8);
-    ctx.fillStyle=C.ink; ctx.fillRect(x-1.2,hy-9,2.4,4); ctx.beginPath(); ctx.moveTo(x-4,hy-9); ctx.lineTo(x+4,hy-9); ctx.lineTo(x,hy-13); ctx.fill(); }
-  if(b.k==='exec'){ ctx.fillStyle=C.signal; ctx.beginPath(); ctx.moveTo(x,y-16-bob); ctx.lineTo(x-2,y-8-bob); ctx.lineTo(x,y-5-bob); ctx.lineTo(x+2,y-8-bob); ctx.fill(); }
-  if(b.k==='chef'){ ctx.fillStyle=C.ink; ctx.fillRect(x+10,hy-8,8,6); ctx.beginPath(); ctx.arc(x+14,hy-9,5,0,7); ctx.fill(); }
-  if(b.k==='jog'){ ctx.fillStyle=C.signal; ctx.fillRect(x-9,hy+3,18,3); }
-  if(b.k==='dj'){ ctx.fillStyle=C.muted; ctx.fillRect(x-12,hy+5,4,7); ctx.fillRect(x+8,hy+5,4,7); }
+  accessory(b.k, x, hy, 7, hy+8.3, {tieTop:y-16-bob, tieBot:y-5-bob, hand:[x+13,y-3-sw*0.7]});
+  if(b.k==='hat') topArrow(x, hy-9.5);
+  if(b.k==='chef') topArrow(x, hy-22);
 }
 function botDog(b){
   // converted dog: boxy body, four stiff legs, Successor head, antenna tail
