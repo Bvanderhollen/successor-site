@@ -216,7 +216,11 @@ function botPerson(b){
   ctx.fillStyle=C.field; ctx.fillRect(x-3,y-12-bob,6,2);                                   // chest light
   robot(x,y-29-bob,.36,4,true);
   const hy=y-29-bob-8.3;
-  if(b.k==='hat'){ ctx.fillStyle='#F2B705'; ctx.beginPath(); ctx.roundRect(x-10,hy-3,20,5,2); ctx.fill(); }
+  if(b.k==='hat'){ // dome hard hat with a brim; the arrow pokes out through the top
+    ctx.fillStyle='#F2B705'; ctx.beginPath(); ctx.arc(x,hy+4,9.5,Math.PI,0); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x-12,hy+2.5,24,3,1.5); ctx.fill();
+    ctx.fillStyle='#C99400'; ctx.fillRect(x-1,hy-5,2,8);
+    ctx.fillStyle=C.ink; ctx.fillRect(x-1.2,hy-9,2.4,4); ctx.beginPath(); ctx.moveTo(x-4,hy-9); ctx.lineTo(x+4,hy-9); ctx.lineTo(x,hy-13); ctx.fill(); }
   if(b.k==='exec'){ ctx.fillStyle=C.signal; ctx.beginPath(); ctx.moveTo(x,y-16-bob); ctx.lineTo(x-2,y-8-bob); ctx.lineTo(x,y-5-bob); ctx.lineTo(x+2,y-8-bob); ctx.fill(); }
   if(b.k==='chef'){ ctx.fillStyle=C.ink; ctx.fillRect(x+10,hy-8,8,6); ctx.beginPath(); ctx.arc(x+14,hy-9,5,0,7); ctx.fill(); }
   if(b.k==='jog'){ ctx.fillStyle=C.signal; ctx.fillRect(x-9,hy+3,18,3); }
