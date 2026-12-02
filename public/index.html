@@ -222,7 +222,8 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
 <section class="runway" id="investors" aria-label="Runway"><div class="wrap">
   <div>
     <div class="eyebrow">Runway remaining</div>
-    <div class="num"><span id="days">—</span><small>days</small></div>
+    <div class="num" id="runway-num" role="button" tabindex="0" aria-label="Runway remaining in days"><span id="days">—</span><small>days</small></div>
+    <div class="runway-note" id="runway-note" aria-live="polite"></div>
   </div>
   <p>Live from the finance team. Updates itself, unlike the finance team. Investor updates coming soon.</p>
 </div></section>
@@ -307,8 +308,42 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
 <style>
 .agi-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);transform:translate(-50%,-140%);z-index:50;background:var(--signal);color:#fff;font:800 clamp(18px,3vw,26px)/1.2 var(--display);letter-spacing:-.01em;padding:14px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s ease;max-width:calc(100% - 32px);text-align:center}
 .agi-banner.show{transform:translate(-50%,0)}
+#runway-num{cursor:pointer;user-select:none;border-radius:8px} #runway-num:focus-visible{outline:2px solid var(--signal);outline-offset:6px}
+.runway-note{min-height:1.4em;font:500 14px/1.4 var(--mono);color:#F97316;margin-top:6px}
+.hero .mark svg{cursor:pointer;overflow:visible}
+.hero .mark svg path{transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .4s ease .6s}
+.mark-note{font:500 13px/1.4 var(--mono);color:var(--signal);text-align:center;min-height:1.4em;margin-top:10px}
+@media (prefers-reduced-motion: reduce){.hero .mark svg path{transition:none}}
 @media (prefers-reduced-motion: reduce){.agi-banner{transition:none}}
 </style>
+<script>
+(function(){
+  // Click the big robot five times: it completes the roadmap and covers the human circle.
+  var svg=document.querySelector('.hero .mark svg'); if(!svg) return;
+  var paths=svg.querySelectorAll('path'), robot=paths[paths.length-1], human=paths[0];
+  var note=document.createElement('div'); note.className='mark-note'; note.setAttribute('aria-live','polite');
+  svg.parentNode.appendChild(note);
+  var n=0, done=false, reset;
+  svg.addEventListener('click',function(){
+    if(done){ robot.style.transform=''; human.style.opacity=''; note.textContent=''; done=false; n=0; return; }
+    n++; clearTimeout(reset); reset=setTimeout(function(){ n=0; },2500);
+    if(n>=5){ robot.style.transform='translate(-220px,130px)'; human.style.opacity='0'; done=true; setTimeout(function(){ note.textContent='Q4 reached ahead of schedule.'; },800); }
+  });
+})();
+(function(){
+  // Click the runway counter: finance gives a day, then takes it back.
+  var num=document.getElementById('runway-num'), days=document.getElementById('days'), note=document.getElementById('runway-note'), busy=false;
+  function give(){
+    if(busy) return; busy=true;
+    var d=parseInt(days.textContent,10); if(isNaN(d)){ busy=false; return; }
+    days.textContent=d+1; note.textContent='+1 day (thanks)';
+    setTimeout(function(){ days.textContent=d; note.textContent='Finance reversed it.'; },1400);
+    setTimeout(function(){ note.textContent=''; busy=false; },4200);
+  }
+  num.addEventListener('click',give);
+  num.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); give(); } });
+})();
+</script>
 <div class="agi-banner" id="agi-banner" role="status" aria-live="polite">AGI achieved. Internally.</div>
 <script>
 (function(){
