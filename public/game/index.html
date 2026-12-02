@@ -122,14 +122,24 @@ function spawn(type){
 }
 function pick(){ const r=Math.random(); if(r<.08) return TYPES[6]; if(r<.22) return TYPES[5]; return TYPES[Math.random()*5|0]; }
 
+// Distance from the robot to the nearest point of a figure's body, not its hip,
+// so a zap from above lands on the head as readily as one from the side lands on the torso.
+function bodyDist(f,px,py){
+  let ax,ay,bx,by;
+  if(f.k==='dog'||f.k==='cat'){ ax=f.x-14; ay=f.y-3; bx=f.x+14; by=f.y-3; }   // body, nose to tail
+  else { ax=f.x; ay=f.y-37; bx=f.x; by=f.y+12; }                             // head top to feet
+  const vx=bx-ax, vy=by-ay, t=Math.max(0,Math.min(1,((px-ax)*vx+(py-ay)*vy)/(vx*vx+vy*vy)));
+  return Math.hypot(px-(ax+vx*t), py-(ay+vy*t));
+}
 function zap(){
   if(st.over||st.cool>0) return;
   let best=null, bd=1e9;
   const all=st.people.concat(st.bryce?[st.bryce]:[]);
-  for(const f of all){ const d=Math.hypot(f.x-st.p.x,f.y-st.p.y); if(d<bd){bd=d;best=f;} }
+  for(const f of all){ const d=bodyDist(f,st.p.x,st.p.y); if(d<bd){bd=d;best=f;} }
   st.cool=14;
   if(!best||bd>ZAP*1.145){ st.pops.push({x:st.p.x,y:st.p.y-50,txt:'Out of range',life:40}); return; }
-  st.beam={x:best.x,y:best.y,life:10};
+  const quadruped=best.k==='dog'||best.k==='cat';
+  st.beam={x:best.x,y:best.y-(quadruped?3:12),life:10};
   if(best===st.bryce){ endGame(true); return; }
   if(best.immune){ st.pops.push({x:best.x,y:best.y-40,txt:CAT_LINES[Math.random()*CAT_LINES.length|0],life:60}); best.vx*=-1.5; best.vy*=-1.5; return; }
   st.people.splice(st.people.indexOf(best),1);
