@@ -88,6 +88,7 @@ footer .wrap{padding-block:22px}
 (function(){
 const cv=document.getElementById('c'), ctx=cv.getContext('2d');
 const W=cv.width, H=cv.height;
+const ZAP=92; // zap range in canvas px (was 230)
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let C={};
@@ -127,7 +128,7 @@ function zap(){
   const all=st.people.concat(st.bryce?[st.bryce]:[]);
   for(const f of all){ const d=Math.hypot(f.x-st.p.x,f.y-st.p.y); if(d<bd){bd=d;best=f;} }
   st.cool=14;
-  if(!best||bd>230){ st.pops.push({x:st.p.x,y:st.p.y-50,txt:'Out of range',life:40}); return; }
+  if(!best||bd>ZAP){ st.pops.push({x:st.p.x,y:st.p.y-50,txt:'Out of range',life:40}); return; }
   st.beam={x:best.x,y:best.y,life:10};
   if(best===st.bryce){ endGame(true); return; }
   if(best.immune){ st.pops.push({x:best.x,y:best.y-40,txt:CAT_LINES[Math.random()*CAT_LINES.length|0],life:60}); best.vx*=-1.5; best.vy*=-1.5; return; }
@@ -278,7 +279,7 @@ function draw(){
   for(const f of st.people){ if(f.k==='dog') quad(f,false); else if(f.k==='cat') quad(f,true); else stick(f); }
   if(st.bryce) bryce(st.bryce);
   // range ring
-  ctx.strokeStyle=C.signal; ctx.globalAlpha=.18; ctx.setLineDash([4,8]); ctx.beginPath(); ctx.arc(st.p.x,st.p.y,230,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+  ctx.strokeStyle=C.signal; ctx.globalAlpha=.3; ctx.setLineDash([4,8]); ctx.beginPath(); ctx.arc(st.p.x,st.p.y,ZAP,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
   if(st.beam){ ctx.strokeStyle=C.signal; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(st.p.x,st.p.y);
     const n=7; for(let i=1;i<=n;i++){ const t=i/n; ctx.lineTo(st.p.x+(st.beam.x-st.p.x)*t+(i<n?(Math.random()-.5)*16:0), st.p.y+(st.beam.y-st.p.y)*t+(i<n?(Math.random()-.5)*16:0)); }
     ctx.stroke(); ctx.beginPath(); ctx.arc(st.beam.x,st.beam.y,18*(st.beam.life/10),0,7); ctx.globalAlpha=.35; ctx.fillStyle=C.signal; ctx.fill(); ctx.globalAlpha=1; }
