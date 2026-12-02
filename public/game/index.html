@@ -82,13 +82,13 @@ footer .wrap{padding-block:22px}
   </div>
   <p class="how">Successor is a fictional company. No executives, construction workers or dogs were harmed. Cats were not available for comment.</p>
 </main>
-<footer><div class="wrap">© Successor. A fictional company. This site is satire. <span style="opacity:.6">Build 2 Dec, zap range 92</span></div></footer>
+<footer><div class="wrap">© Successor. A fictional company. This site is satire.</div></footer>
 
 <script>
 (function(){
 const cv=document.getElementById('c'), ctx=cv.getContext('2d');
 const W=cv.width, H=cv.height;
-const ZAP=92; // zap range in canvas px (was 230)
+const ZAP=92; // visible ring radius in canvas px; hits count up to 7% beyond it, since sprites are measured from their centre
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let C={};
@@ -128,7 +128,7 @@ function zap(){
   const all=st.people.concat(st.bryce?[st.bryce]:[]);
   for(const f of all){ const d=Math.hypot(f.x-st.p.x,f.y-st.p.y); if(d<bd){bd=d;best=f;} }
   st.cool=14;
-  if(!best||bd>ZAP){ st.pops.push({x:st.p.x,y:st.p.y-50,txt:'Out of range',life:40}); return; }
+  if(!best||bd>ZAP*1.07){ st.pops.push({x:st.p.x,y:st.p.y-50,txt:'Out of range',life:40}); return; }
   st.beam={x:best.x,y:best.y,life:10};
   if(best===st.bryce){ endGame(true); return; }
   if(best.immune){ st.pops.push({x:best.x,y:best.y-40,txt:CAT_LINES[Math.random()*CAT_LINES.length|0],life:60}); best.vx*=-1.5; best.vy*=-1.5; return; }
