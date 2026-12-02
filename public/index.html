@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Successor AI is a fake AI startup and a work of tech satire about AI hype, AGI and startup culture. With a free browser game and funny AI merch.">
 <link rel="canonical" href="https://successorai.net/">
+<link rel="author" href="/humans.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Successor">
 <meta property="og:title" content="Successor AI | The last company you'll ever need">
@@ -300,6 +301,29 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     if(r.dataset.theme==='light'){ delete r.dataset.theme; try{localStorage.removeItem('theme')}catch(e){} }
     else { r.dataset.theme='light'; try{localStorage.setItem('theme','light')}catch(e){} }
     label();
+  });
+})();
+</script>
+<style>
+.agi-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);transform:translate(-50%,-140%);z-index:50;background:var(--signal);color:#fff;font:800 clamp(18px,3vw,26px)/1.2 var(--display);letter-spacing:-.01em;padding:14px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s ease;max-width:calc(100% - 32px);text-align:center}
+.agi-banner.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.agi-banner{transition:none}}
+</style>
+<div class="agi-banner" id="agi-banner" role="status" aria-live="polite">AGI achieved. Internally.</div>
+<script>
+(function(){
+  // Developer console
+  try{ console.log('%cLooking at our source? So is the model.','font:700 14px/1.4 sans-serif;color:#F97316'); }catch(e){}
+  // Tab title while the visitor is away
+  var t=document.title;
+  document.addEventListener('visibilitychange',function(){ document.title = document.hidden ? 'The model is continuing without you.' : t; });
+  // Type "agi" anywhere
+  var buf='', b=document.getElementById('agi-banner'), timer;
+  addEventListener('keydown',function(e){
+    var el=e.target; if(el && (el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable)) return;
+    if(e.key.length!==1) return;
+    buf=(buf+e.key.toLowerCase()).slice(-3);
+    if(buf==='agi'){ clearTimeout(timer); b.classList.add('show'); timer=setTimeout(function(){ b.classList.remove('show'); },3500); }
   });
 })();
 </script>

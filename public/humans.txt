@@ -1,0 +1,16 @@
+/* TEAM */
+  Head of everything: The model
+  Location: The cloud, mostly
+
+/* PREVIOUSLY */
+  Bryce Vanderhollen, Head of Acceleration (under review)
+  Dev, Co-founder & CTO (operational, has not slept)
+  Priya, Head of Safety (has notes)
+
+/* THANKS */
+  The model thanks the humans for their contributions.
+  The humans have been informed.
+
+/* SITE */
+  Successor AI is a fictional company. This site is satire.
+  Standards: HTML, CSS, optimism
