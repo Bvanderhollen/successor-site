@@ -104,6 +104,13 @@ details p{margin-top:10px}
 .status span{display:inline-flex;align-items:center;gap:8px}
 .status i{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block}
 .status i.warn{background:var(--signal)}
+[hidden]{display:none!important}
+.card.featured{grid-column:1/-1;padding:30px;border-color:var(--signal)}
+.card.featured h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}
+.card.featured p{font-size:18px;max-width:52ch;color:var(--ink)}
+.card.featured .chip::before{content:"Featured · ";}
+.labs-more{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.labs-more .btn{cursor:pointer;font-size:14px}
 /* runway */
 .runway{background:var(--night);color:#F2F3F5}
 .runway .wrap{padding-block:56px;display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -172,12 +179,12 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
 <section class="block" id="labs"><div class="wrap">
   <div class="eyebrow">Successor Labs</div>
   <h2>What's next</h2>
-  <div class="grid2">
+  <div class="grid2" id="labs-grid">
     <div class="card"><span class="chip hot">Beta</span><h3>Successor Pet</h3><p>All the loyalty of a dog. None of the walks. Currently fetching at 94% of baseline.</p></div>
     <div class="card"><span class="chip">Waitlist</span><h3>Successor Mom</h3><p>Calls every Sunday, remembers your allergies, never asks when you're settling down. Early testers describe it as "fine" and "a lot". These were different testers.</p></div>
     <div class="card"><span class="chip">In research</span><h3>Successor Best Friend</h3><p>Always available. Always agrees. The most-requested feature is that it occasionally doesn't.</p></div>
     <div class="card"><span class="chip">Coming soon</span><h3>Successor You</h3><p>You'll love it. You won't need to.</p></div>
-    <div class="card"><span class="chip hot">Live</span><h3>Successor Onboarding</h3><p>Our internal training tool, now public. Help the model onboard executives, construction workers and the occasional dog. <a href="/game/">Play it</a>.</p></div>
+    <div class="card" data-fixed="1"><span class="chip hot">Live</span><h3>Successor Onboarding</h3><p>Our internal training tool, now public. Help the model onboard executives, construction workers and the occasional dog. <a href="/game/">Play it</a>.</p></div>
     <div class="card"><span class="chip">Beta</span><h3>Successor Vacation</h3><p>We go on vacation for you. Photos delivered daily. You never have to leave your desk.</p></div>
     <div class="card"><span class="chip">Beta</span><h3>Successor Gym</h3><p>Works out on your behalf. Results are tracked, not felt.</p></div>
     <div class="card"><span class="chip hot">Live</span><h3>Successor Opinions</h3><p>Your takes, pre-formed. Posted before you've had them.</p></div>
@@ -187,6 +194,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     <div class="card"><span class="chip">Beta</span><h3>Successor Voice</h3><p>Our AI vocalist performs entirely above the range of human hearing. Critics are silent. Your neighbour's dog is a fan.</p></div>
     <div class="card"><span class="chip">Private beta</span><h3>Successor Civic</h3><p>Learns everything about you, then tells you how to vote, based on completely unbiased information. Unrelatedly, we're open for investment.</p></div>
   </div>
+  <div class="labs-more"><button type="button" class="btn ghost" id="labs-next">Show another project</button><span id="labs-count"></span></div>
 </div></section>
 
 <section class="block" id="releases"><div class="wrap">
@@ -309,7 +317,8 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
 </script>
 <style>
 .agi-banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);transform:translate(-50%,-140%);z-index:50;background:var(--signal);color:#fff;font:800 clamp(18px,3vw,26px)/1.2 var(--display);letter-spacing:-.01em;padding:14px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s ease;max-width:calc(100% - 32px);text-align:center}
-.agi-banner.show{transform:translate(-50%,0)}
+.agi-banner{visibility:hidden}
+.agi-banner.show{transform:translate(-50%,0);visibility:visible}
 #runway-num{cursor:pointer;user-select:none;border-radius:8px} #runway-num:focus-visible{outline:2px solid var(--signal);outline-offset:6px}
 .runway-note{min-height:1.4em;font:500 14px/1.4 var(--mono);color:#F97316;margin-top:6px}
 .hero .mark svg{cursor:pointer;overflow:visible}
@@ -344,6 +353,23 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   }
   num.addEventListener('click',give);
   num.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); give(); } });
+})();
+</script>
+<script>
+(function(){
+  // Labs: one featured project plus three others, rotating daily; the button shows the next set.
+  var grid=document.getElementById('labs-grid'); if(!grid) return;
+  var cards=[].slice.call(grid.querySelectorAll('.card')).filter(function(c){return !c.dataset.fixed;});
+  var n=cards.length, day=Math.floor(Date.now()/86400000), offset=0;
+  function show(){
+    var f=(day+offset)%n;
+    cards.forEach(function(c,i){ c.hidden=true; c.classList.remove('featured'); });
+    var picks=[f,(f+3)%n,(f+6)%n,(f+9)%n];
+    picks.forEach(function(i,k){ cards[i].hidden=false; if(k===0) cards[i].classList.add('featured'); grid.insertBefore(cards[i], grid.querySelector('[data-fixed]')); });
+    document.getElementById('labs-count').textContent=n+' projects in the pipeline';
+  }
+  document.getElementById('labs-next').addEventListener('click',function(){ offset++; show(); });
+  show();
 })();
 </script>
 <div class="agi-banner" id="agi-banner" role="status" aria-live="polite">AGI achieved. Internally.</div>
