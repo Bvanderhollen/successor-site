@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Successor blog</title>
+<link>https://successorai.net/blog/</link>
+<atom:link href="https://successorai.net/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Investor updates, leaked memos and release notes from Successor AI. A fictional company. Satire.</description>
+<language>en</language>
+<item>
+<title>Investor Update #1: We have stopped sleeping</title>
+<link>https://successorai.net/blog/investor-update-1/</link>
+<guid>https://successorai.net/blog/investor-update-1/</guid>
+<pubDate>Sun, 06 Dec 2026 10:00:00 +0200</pubDate>
+<description>Slush, a new website, and three partnerships the partners don't know about yet.</description>
+</item>
+</channel>
+</rss>
