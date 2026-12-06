@@ -50,7 +50,18 @@ canvas{display:block;width:100%;height:auto;cursor:crosshair}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.how{color:var(--muted);font-size:14px;margin:12px 0 40px}
+.how{color:var(--muted);font-size:14px;margin:12px 0 28px}
+.board{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:48px;background:var(--stub)}
+.board h2{font:800 22px/1.2 var(--display);margin:6px 0 14px;letter-spacing:-.02em}
+.board ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.board li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.board li::before{counter-increment:r;content:counter(r);font:500 13px/1 var(--mono);color:var(--muted)}
+.board li.me{color:var(--signal)}
+.board li.pinned::before{content:"—";counter-increment:none}
+.board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .sc{font:500 15px/1 var(--mono)}
+.board .sub{color:var(--muted);font-size:13px;margin-left:6px}
+.board .you{color:var(--muted);font-size:14px;margin:14px 0 0}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer .wrap{padding-block:22px}
 </style>
@@ -80,6 +91,12 @@ footer .wrap{padding-block:22px}
       </div>
     </div>
   </div>
+  <section class="board" aria-labelledby="board-title">
+    <div class="eyebrow">Leaderboard</div>
+    <h2 id="board-title">Top succeeders this quarter</h2>
+    <ol id="board"><li class="pinned"><span class="nm">The model <span class="sub">not eligible, recorded anyway</span></span><span class="sc">9,999</span></li></ol>
+    <p class="you" id="you">Finish a quarter to get on the board. You'll be given a name. You don't get to choose it.</p>
+  </section>
   <p class="how">Successor is a fictional company. No executives, construction workers or dogs were harmed. Cats were not available for comment.</p>
 </main>
 <footer><div class="wrap">© Successor. A fictional company. This site is satire.</div></footer>
@@ -310,7 +327,35 @@ function endGame(byBryce){
   $('start').textContent='Start another quarter';
   $('share').hidden=false; $('copied').hidden=true;
   setTimeout(()=>{$('overlay').hidden=false;},700);
+  submitScore(st.score, dogs);
 }
+// ---------- leaderboard ----------
+const MODEL_ROW='<li class="pinned"><span class="nm">The model <span class="sub">not eligible, recorded anyway</span></span><span class="sc">9,999</span></li>';
+function myName(){ try{ return localStorage.getItem('succ-name')||''; }catch(e){ return ''; } }
+function renderBoard(top, me){
+  const ol=$('board'); ol.innerHTML=MODEL_ROW;
+  (top||[]).forEach(r=>{
+    const li=document.createElement('li'); if(me && r.name===me) li.className='me';
+    const nm=document.createElement('span'); nm.className='nm'; nm.textContent=r.name;
+    if(r.dogs){ const d=document.createElement('span'); d.className='sub'; d.textContent=r.dogs+(r.dogs>1?' dogs':' dog'); nm.appendChild(d); }
+    const sc=document.createElement('span'); sc.className='sc'; sc.textContent=r.score;
+    li.append(nm,sc); ol.appendChild(li);
+  });
+}
+function loadBoard(){
+  fetch('/api/leaderboard').then(r=>r.ok?r.json():Promise.reject()).then(d=>renderBoard(d.top,myName())).catch(()=>{ $('you').textContent='The leaderboard is in a meeting. Try again later.'; });
+}
+function submitScore(score,dogs){
+  if(!score) { $('you').textContent='No score this quarter. The board noticed.'; return; }
+  fetch('/api/leaderboard',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({score:score,dogs:dogs,name:myName()})})
+    .then(r=>r.json()).then(d=>{
+      if(d.error){ $('you').textContent=d.error; if(d.top) renderBoard(d.top,myName()); return; }
+      try{ localStorage.setItem('succ-name',d.name); }catch(e){}
+      renderBoard(d.top,d.name);
+      $('you').textContent='You are on the board as "'+d.name+'", rank '+d.rank+'. The name was assigned. Appeals go to the model.';
+    }).catch(()=>{ $('you').textContent='Your score could not be recorded. Finance has been notified.'; });
+}
+loadBoard();
 function start(){ cancelAnimationFrame(raf); reset(); $('score').textContent='0'; breakdown(); $('overlay').hidden=true; loop(); }
 
 // input
