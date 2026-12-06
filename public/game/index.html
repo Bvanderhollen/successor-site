@@ -20,6 +20,7 @@
 <meta name="theme-color" content="#1B1E25">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>window.track=function(e){try{var b=JSON.stringify({e:e});if(navigator.sendBeacon){navigator.sendBeacon("/api/e",b)}else{fetch("/api/e",{method:"POST",body:b,keepalive:true})}}catch(x){}};document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(a.dataset.track){track(a.dataset.track)}else if(h.indexOf("fourthwall")>-1){track("shop_click")}else if(h.indexOf("x.com/")>-1){track("x_click")}else if(h.indexOf("/term-sheet")===0){track("termsheet_click")}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -327,7 +328,7 @@ function endGame(byBryce){
   $('start').textContent='Start another quarter';
   $('share').hidden=false; $('copied').hidden=true;
   setTimeout(()=>{$('overlay').hidden=false;},700);
-  submitScore(st.score, dogs);
+  track('game_end'); submitScore(st.score, dogs);
 }
 // ---------- leaderboard ----------
 const MODEL_ROW='<li class="pinned"><span class="nm">The model <span class="sub">not eligible, recorded anyway</span></span><span class="sc">9,999</span></li>';
@@ -356,7 +357,7 @@ function submitScore(score,dogs){
     }).catch(()=>{ $('you').textContent='Your score could not be recorded. Finance has been notified.'; });
 }
 loadBoard();
-function start(){ cancelAnimationFrame(raf); reset(); $('score').textContent='0'; breakdown(); $('overlay').hidden=true; loop(); }
+function start(){ track('game_start'); cancelAnimationFrame(raf); reset(); $('score').textContent='0'; breakdown(); $('overlay').hidden=true; loop(); }
 
 // input
 function toCanvas(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height}; }
@@ -365,7 +366,7 @@ cv.addEventListener('pointerdown',e=>{ if(!st) return; const p=toCanvas(e); st.p
 addEventListener('keydown',e=>{ if(!st) return; if(e.key.startsWith('Arrow')){ st.keys[e.key]=true; e.preventDefault(); } if(e.code==='Space'&&$('overlay').hidden){ zap(); e.preventDefault(); } });
 addEventListener('keyup',e=>{ if(st) st.keys[e.key]=false; });
 $('start').addEventListener('click',start);
-$('share').addEventListener('click',()=>{
+$('share').addEventListener('click',()=>{ track('game_share');
   const dogs=st.by['dog']||0;
   const txt=`I succeeded ${st.score} ${st.score===1?'person':'people'}${dogs?` and ${dogs} dog${dogs>1?'s':''}`:''} in one quarter. successorai.net/game`;
   const done=()=>{$('copied').hidden=false;};

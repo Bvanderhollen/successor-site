@@ -17,6 +17,7 @@
 <meta name="twitter:site" content="@bvanderhollen">
 <meta name="theme-color" content="#1B1E25">
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>window.track=function(e){try{var b=JSON.stringify({e:e});if(navigator.sendBeacon){navigator.sendBeacon("/api/e",b)}else{fetch("/api/e",{method:"POST",body:b,keepalive:true})}}catch(x){}};document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(a.dataset.track){track(a.dataset.track)}else if(h.indexOf("fourthwall")>-1){track("shop_click")}else if(h.indexOf("x.com/")>-1){track("x_click")}else if(h.indexOf("/term-sheet")===0){track("termsheet_click")}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -139,9 +140,9 @@ footer .wrap{padding-block:22px}
     lines.push('','Get yours: successorai.net/term-sheet');
     return lines.join('\n');
   }
-  $('ts-form').addEventListener('submit',function(e){ e.preventDefault(); build(); });
-  $('ts-again').addEventListener('click',build);
-  $('ts-copy').addEventListener('click',function(){
+  $('ts-form').addEventListener('submit',function(e){ e.preventDefault(); track('ts_issue'); build(); });
+  $('ts-again').addEventListener('click',function(){ track('ts_renegotiate'); build(); });
+  $('ts-copy').addEventListener('click',function(){ track('ts_copy');
     var txt=asText();
     try{ navigator.clipboard.writeText(txt).then(function(){ $('ts-copied').textContent='Copied. Screenshots also work.'; },function(){ $('ts-copied').textContent='Copying was blocked. A screenshot works too.'; }); }
     catch(e){ $('ts-copied').textContent='Copying was blocked. A screenshot works too.'; }

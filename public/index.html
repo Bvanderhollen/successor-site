@@ -22,6 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Successor AI", "alternateName": "Successor", "url": "https://successorai.net/", "description": "Satirical website of Successor AI, a fake AI startup parodying AI hype, AGI timelines and startup culture. Its Head of Acceleration, Bryce Vanderhollen, is fictional.", "genre": "Satire", "inLanguage": "en", "keywords": "AI satire, AI startup parody, fake AI company, tech satire, AI hype, AGI humor, startup humor, Silicon Valley parody, accelerationism satire, worthy successor, AI successionism, funny AI merch, AI browser game"}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>window.track=function(e){try{var b=JSON.stringify({e:e});if(navigator.sendBeacon){navigator.sendBeacon("/api/e",b)}else{fetch("/api/e",{method:"POST",body:b,keepalive:true})}}catch(x){}};document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(a.dataset.track){track(a.dataset.track)}else if(h.indexOf("fourthwall")>-1){track("shop_click")}else if(h.indexOf("x.com/")>-1){track("x_click")}else if(h.indexOf("/term-sheet")===0){track("termsheet_click")}});</script>
 <title>Successor AI | The last company you'll ever need. Literally.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Libre+Caslon+Text:ital,wght@0,700;1,400&family=Archivo+Black&display=swap">
@@ -233,7 +234,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   <figure class="post">
     <div class="post-head"><img src="/team/bryce.jpg" width="44" height="44" alt=""><div><b>Bryce Vanderhollen</b><span>@bvanderhollen · Head of Acceleration</span></div></div>
     <blockquote id="feed-post">If the model writes the code, reviews the code and ships the code, who exactly are we holding standups for?</blockquote>
-    <figcaption><a href="https://x.com/bvanderhollen">Follow Bryce on X</a></figcaption>
+    <figcaption><a href="https://x.com/bvanderhollen" data-track="feed_click">Follow Bryce on X</a></figcaption>
   </figure>
 </div></section>
 
@@ -408,7 +409,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   label();
   b.addEventListener('click',function(){
     if(r.dataset.theme==='light'){ delete r.dataset.theme; try{localStorage.removeItem('theme')}catch(e){} }
-    else { r.dataset.theme='light'; try{localStorage.setItem('theme','light')}catch(e){} }
+    else { track('theme_light'); r.dataset.theme='light'; try{localStorage.setItem('theme','light')}catch(e){} }
     label();
   });
 })();
@@ -436,14 +437,14 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   svg.addEventListener('click',function(){
     if(done){ robot.style.transform=''; human.style.opacity=''; note.textContent=''; done=false; n=0; return; }
     n++; clearTimeout(reset); reset=setTimeout(function(){ n=0; },2500);
-    if(n>=5){ robot.style.transform='translate(-220px,130px)'; human.style.opacity='0'; done=true; setTimeout(function(){ note.textContent='Q4 reached ahead of schedule.'; },800); }
+    if(n>=5){ track('robot_complete'); robot.style.transform='translate(-220px,130px)'; human.style.opacity='0'; done=true; setTimeout(function(){ note.textContent='Q4 reached ahead of schedule.'; },800); }
   });
 })();
 (function(){
   // Click the runway counter: finance gives a day, then takes it back.
   var num=document.getElementById('runway-num'), days=document.getElementById('days'), note=document.getElementById('runway-note'), busy=false;
   function give(){
-    if(busy) return; busy=true;
+    if(busy) return; busy=true; track('runway_click');
     var d=parseInt(days.textContent,10); if(isNaN(d)){ busy=false; return; }
     days.textContent=d+1; note.textContent='+1 day (thanks)';
     setTimeout(function(){ days.textContent=d; note.textContent='Finance reversed it.'; },1400);
@@ -466,7 +467,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     picks.forEach(function(i,k){ cards[i].hidden=false; if(k===0) cards[i].classList.add('featured'); grid.insertBefore(cards[i], grid.querySelector('[data-fixed]')); });
     document.getElementById('labs-count').textContent=n+' projects in the pipeline';
   }
-  document.getElementById('labs-next').addEventListener('click',function(){ offset++; show(); });
+  document.getElementById('labs-next').addEventListener('click',function(){ track('labs_next'); offset++; show(); });
   show();
 })();
 </script>
@@ -513,7 +514,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     e.preventDefault();
     var question=q.value.trim();
     if(!question){ out.innerHTML=''; var m=document.createElement('span'); m.className='muted'; m.textContent='> Please ask a question. The model is ready. The model is always ready.'; out.appendChild(m); return; }
-    out.textContent='> '+question+'\n> Thinking';
+    track('model_ask'); out.textContent='> '+question+'\n> Thinking';
     var dots=0, t=setInterval(function(){ out.textContent+='.'; if(++dots>=3) clearInterval(t); },220);
     setTimeout(function(){
       clearInterval(t);
@@ -553,7 +554,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     var el=e.target; if(el && (el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable)) return;
     if(e.key.length!==1) return;
     buf=(buf+e.key.toLowerCase()).slice(-3);
-    if(buf==='agi'){ clearTimeout(timer); b.classList.add('show'); timer=setTimeout(function(){ b.classList.remove('show'); },3500); }
+    if(buf==='agi'){ track('agi'); clearTimeout(timer); b.classList.add('show'); timer=setTimeout(function(){ b.classList.remove('show'); },3500); }
   });
 })();
 </script>
