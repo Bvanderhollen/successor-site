@@ -117,6 +117,8 @@ details p{margin-top:10px}
 .card.model .headshot{margin-bottom:0}
 .card.model .model-text{display:grid;gap:8px;align-content:start}
 @media (max-width:760px){.card.model{grid-template-columns:1fr}.card.model .headshot{max-width:260px}}
+@keyframes headglitch{0%{transform:none;filter:none}20%{transform:translateX(-4px) skewX(-3deg);filter:hue-rotate(80deg) contrast(1.4)}40%{transform:translateX(5px);filter:invert(.15) saturate(2)}60%{transform:translateX(-2px) skewX(2deg);filter:hue-rotate(-60deg)}100%{transform:none;filter:none}}
+.headshot.glitching{animation:headglitch .22s steps(4) 1}
 /* runway */
 .runway{background:var(--night);color:#F2F3F5}
 .runway .wrap{padding-block:56px;display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -376,6 +378,28 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   }
   document.getElementById('labs-next').addEventListener('click',function(){ offset++; show(); });
   show();
+})();
+</script>
+<script>
+(function(){
+  // Sometimes the whole team loads as the model, then flickers back to their real faces as you look.
+  if(Math.random()>=0.3) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var team=document.getElementById('team'); if(!team || !('IntersectionObserver' in window)) return;
+  var shots=[].slice.call(team.querySelectorAll('.card:not(.model) .headshot'));
+  shots.forEach(function(img){ img.dataset.real=img.getAttribute('src'); (new Image()).src=img.dataset.real; img.setAttribute('src','/team/model.jpg'); });
+  var io=new IntersectionObserver(function(entries){
+    if(!entries.some(function(e){return e.isIntersecting;})) return;
+    io.disconnect();
+    shots.forEach(function(img,i){
+      setTimeout(function(){
+        img.classList.add('glitching');
+        setTimeout(function(){ img.setAttribute('src',img.dataset.real); },110);
+        setTimeout(function(){ img.classList.remove('glitching'); },260);
+      }, 650+i*90);
+    });
+  },{threshold:0.45});
+  io.observe(team.querySelector('.grid3'));
 })();
 </script>
 <div class="agi-banner" id="agi-banner" role="status" aria-live="polite">AGI achieved. Internally.</div>
