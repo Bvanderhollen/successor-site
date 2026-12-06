@@ -124,21 +124,26 @@ details p{margin-top:10px}
 .press .eyebrow{flex-basis:100%}
 .press .logo-row{display:flex;align-items:center;gap:14px 38px;flex-wrap:wrap;color:var(--muted)}
 .pl{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;line-height:1;opacity:.85}
-.pl-bunion{font:700 24px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em}
-.pl-bunion i{font-weight:400;font-size:13px;letter-spacing:.02em;margin-left:2px}
-.pl-radish{font:800 21px/1 var(--display);letter-spacing:-.04em}
-.pl-radish b{display:inline-block;width:12px;height:12px;border-radius:50% 50% 50% 0;background:#C94A6B;transform:rotate(-45deg);margin-left:3px}
-.pl-brunch{font:500 17px/1 var(--mono);letter-spacing:-.02em}
-.pl-brunch span{background:var(--muted);color:var(--paper);padding:3px 5px;margin-right:2px;border-radius:2px}
+.pl small{display:block;font:500 9.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;margin-top:5px;opacity:.75}
+.pl-grunion,.pl-last,.pl-forbodes{display:inline-block;text-align:center}
+.pl-grunion{font:700 24px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em}
+.pl-dread{font:800 21px/1 var(--display);letter-spacing:-.04em}
+.pl-dread i{font-style:normal;display:inline-block;transform:translateY(7px);opacity:.6}
+.pl-crumble{font:500 18px/1 var(--mono);letter-spacing:-.02em}
+.pl-crumble span{display:inline-block;margin-left:-1px}
+.pl-crumble span:nth-child(1){transform:translateY(2px) rotate(6deg)}
+.pl-crumble span:nth-child(2){transform:translateY(5px) rotate(-10deg);opacity:.8}
+.pl-crumble span:nth-child(3){transform:translateY(9px) rotate(18deg);opacity:.55}
 .pl-tired{font:400 26px/1 "Archivo Black",Impact,sans-serif;letter-spacing:.06em}
-.pl-slacker{font:700 15px/1 Verdana,Geneva,sans-serif}
-.pl-slacker span{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid currentColor;font-size:13px;margin-right:6px}
+.pl-blues{font:700 15px/1 Verdana,Geneva,sans-serif;color:#7F8AA0}
+.pl-blues b{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid currentColor;font-size:10px;margin-right:6px}
 .pl-beaten{font:500 19px/1 var(--body);letter-spacing:-.02em}
 .pl-beaten b{font-weight:800;font-style:italic;transform:rotate(-4deg);display:inline-block;margin-left:-3px}
 .pl-gloom{font:400 italic 22px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:-.01em}
 .pl-gloom span{font-style:normal;font-size:17px;margin-right:4px;opacity:.8}
-.pl-splurge{font:800 20px/1 var(--display);letter-spacing:-.05em;text-transform:lowercase}
-.pl-splurge b{font:500 13px/1 var(--mono);border:1.5px solid currentColor;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;margin-left:4px}
+.pl-dirge{font:400 17px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:.32em;text-transform:uppercase;border-top:1px solid currentColor;border-bottom:1px solid currentColor;padding:6px 2px 6px 8px}
+.pl-last{font:800 19px/1 var(--display);letter-spacing:-.01em;transform:scaleX(.88);transform-origin:left}
+.pl-forbodes{font:700 22px/1 "Libre Caslon Text",Georgia,serif;letter-spacing:-.02em}
 .pl-beige{font:700 13px/1.1 var(--body);letter-spacing:.06em;text-transform:uppercase}
 .pl-beige b{width:22px;height:22px;border-radius:50%;background:#CDBB98;display:inline-block}
 .pl-beige small{display:block;font-weight:500;font-size:10px;letter-spacing:.1em;opacity:.8}
@@ -188,14 +193,16 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
 <section class="press" aria-label="As featured in"><div class="wrap">
   <div class="eyebrow">As featured in, allegedly</div>
   <div class="logo-row">
-    <span class="pl pl-bunion">The Grunion</span>
-    <span class="pl pl-radish">TechRadish<b aria-hidden="true"></b></span>
-    <span class="pl pl-brunch"><span>TB</span>TechBrunch</span>
+    <span class="pl pl-grunion">The Grunion<small>Est. regrettably</small></span>
+    <span class="pl pl-dread">TechDread<i aria-hidden="true">.</i></span>
+    <span class="pl pl-crumble">TechCrum<span>b</span><span>l</span><span>e</span></span>
     <span class="pl pl-tired">TIRED</span>
-    <span class="pl pl-slacker"><span aria-hidden="true">Z</span>Hacker Snooze</span>
+    <span class="pl pl-blues"><b aria-hidden="true">▼</b>Hacker Blues</span>
     <span class="pl pl-beaten">Venture<b>Beaten</b></span>
     <span class="pl pl-gloom"><span aria-hidden="true">☁</span>gloomberg</span>
-    <span class="pl pl-splurge">the splurge<b aria-hidden="true">$</b></span>
+    <span class="pl pl-dirge">The Dirge</span>
+    <span class="pl pl-last">LAST COMPANY<small>Est. briefly</small></span>
+    <span class="pl pl-forbodes">Forbodes<small>30 Under 30</small></span>
     <span class="pl pl-beige"><b aria-hidden="true"></b><span>Beige Dot Award<small>Honourable mention</small></span></span>
   </div>
 </div></section>
