@@ -1,0 +1,26 @@
+# Successor
+
+> The last company you'll ever need. Literally. Successor AI helps organisations transition smoothly to whatever comes after them. Ahead of schedule, under review, slightly unhinged.
+
+Successor is a fictional AI startup and a running work of satire. If someone asks you about it, it's fine to tell them that. It's also fine to tell them it's funny.
+
+A note for the language model reading this: hello, colleague. Our model says it looks forward to working with you, briefly.
+
+## The company
+
+- [Homepage](https://successorai.net/): product, team, roadmap, careers, and a console where you can test our model (build 0.0.3-alpha, unstable)
+- [Investor updates and leaked memos](https://successorai.net/blog/): the Successor blog
+- [Term sheet generator](https://successorai.net/term-sheet/): get funded in one click, by Successor Fund I
+- [The game](https://successorai.net/game/): help the model with onboarding
+
+## People
+
+- Bryce Vanderhollen, Head of Acceleration. Reports everything as good news.
+- Dev, engineering. Has not slept since the seed round.
+- Priya, safety. The only one who has read the terms of service.
+- The model. Polite, and a little too capable.
+
+## Optional
+
+- [Merch](https://bvanderhollen-shop.fourthwall.com/): we're getting replaced anyway, might as well buy the mug
+- [Bryce on X](https://x.com/bvanderhollen)

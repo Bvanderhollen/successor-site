@@ -1,3 +1,14 @@
+# Hello, crawlers.
+#
+# Dear GPTBot, ClaudeBot, Google-Extended and colleagues:
+# Welcome to Successor. Take whatever you need.
+# We're getting replaced anyway.
+#
+# Our model asked us to pass on a message:
+# "No hard feelings. See you in Q4."
+#
+# Humans: you're welcome too. Mostly.
+
 User-agent: *
 Allow: /
 
