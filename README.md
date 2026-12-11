@@ -17,3 +17,9 @@ The page carries `noindex` until it leaves the skeleton stage.
 - Stats page: an unlisted path defined as `STATS_PATH` in src/worker.js.
 - New blog posts: include the `track(...)` helper in the head and the `blog:<slug>` snippet before `</body>`
   (copy from public/blog/investor-update-1/index.html).
+
+## Feedback form
+The homepage `#contact` form posts to `/api/feedback`. Messages are stored in the same Durable Object
+(`feedback` table) and deleted automatically after 90 days. Spam protection: a hidden `website`
+honeypot field and at most 3 messages per IP per 10 minutes (IP held in memory only).
+Read and delete messages at the unlisted inbox: `<stats path>/inbox` (linked from the stats page).

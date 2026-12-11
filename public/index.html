@@ -95,6 +95,16 @@ details p{margin-top:10px}
 .notes div{display:grid;grid-template-columns:5.5em 1fr;gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
 .notes b{font:500 14px/1.5 var(--mono);color:var(--signal)}
 .notes span{color:var(--ink)}
+.feedback{display:grid;gap:8px;max-width:640px;margin-top:22px}
+.feedback label{font:500 13px/1.3 var(--body);color:var(--ink)} .feedback label span{color:var(--muted);font-weight:400}
+.feedback textarea,.feedback input{font:15px/1.5 var(--body);color:var(--ink);background:var(--stub);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;box-sizing:border-box;margin-bottom:8px}
+.feedback textarea{resize:vertical;min-height:120px}
+.feedback textarea:focus,.feedback input:focus{outline:2px solid var(--signal);outline-offset:1px;border-color:transparent}
+.feedback .btn{cursor:pointer} .feedback .btn[disabled]{opacity:.6;cursor:wait}
+.fb-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fb-note{font:500 13px/1.4 var(--mono);color:var(--muted)} .fb-note.err{color:var(--signal)}
+.fb-privacy{font-size:13px;color:var(--muted);margin:4px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:760px}
 .faq details{border-bottom:1px solid var(--line);padding-block:16px}
 .faq summary{width:100%;justify-self:stretch;list-style:none;cursor:pointer;font:700 17px/1.35 var(--display);color:var(--ink);display:flex;justify-content:space-between;gap:16px}
@@ -372,6 +382,21 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   <div class="ctas"><a class="btn" href="https://bvanderhollen-shop.fourthwall.com/">Visit the store</a><a class="btn ghost" href="https://bvanderhollen-shop.fourthwall.com/">Everyone's getting replaced. The mug is dishwasher safe.</a></div>
 </div></section>
 
+<section class="block" id="contact"><div class="wrap">
+  <div class="eyebrow">Contact</div>
+  <h2>Send feedback to the model.</h2>
+  <p class="lead">Praise, complaints, partnership offers, existential questions. The model reads everything. A human may also read it, eventually.</p>
+  <form class="feedback" id="feedback" novalidate>
+    <label for="fb-msg">Your message</label>
+    <textarea id="fb-msg" name="msg" rows="5" maxlength="2000" required placeholder="Dear model,"></textarea>
+    <label for="fb-email">Email <span>(optional, if you'd like a reply from a human)</span></label>
+    <input id="fb-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
+    <div class="hp" aria-hidden="true"><label for="fb-web">Website</label><input id="fb-web" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="fb-row"><button class="btn" type="submit">Send to the model</button><span class="fb-note" id="fb-note" role="status"></span></div>
+    <p class="fb-privacy">We keep what you send here for 90 days and use your email only to reply. Please don't include anything sensitive.</p>
+  </form>
+</div></section>
+
 <section class="block" id="about"><div class="wrap">
   <div class="eyebrow">About this site</div>
   <h2>What is Successor AI?</h2>
@@ -393,6 +418,7 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
   <span>© Successor. Successor AI is a fictional company and Bryce Vanderhollen is a fictional character. This site is satire.</span>
   <a href="https://bvanderhollen-shop.fourthwall.com/">Successor merch. Outlasts the company. Probably.</a>
   <a href="https://x.com/bvanderhollen">Follow Bryce on X</a>
+  <a href="#contact">Contact</a>
 </div></footer>
 
 <script>
@@ -559,6 +585,27 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     if(e.key.length!==1) return;
     buf=(buf+e.key.toLowerCase()).slice(-3);
     if(buf==='agi'){ track('agi'); clearTimeout(timer); b.classList.add('show'); timer=setTimeout(function(){ b.classList.remove('show'); },3500); }
+  });
+})();
+
+(function(){
+  var f=document.getElementById('feedback'); if(!f) return;
+  var note=document.getElementById('fb-note'), btn=f.querySelector('button');
+  var ok=["Received. The model has read it twice.","Received. The model found it very helpful. Concerning, but helpful.","Received. Filed under 'human input'."];
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=f.msg.value.trim(), email=f.email.value.trim();
+    note.className='fb-note';
+    if(msg.length<2){ note.className='fb-note err'; note.textContent='The model needs at least a few words.'; f.msg.focus(); return; }
+    btn.disabled=true; note.textContent='Sending to the model\u2026';
+    fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({msg:msg,email:email,website:f.website.value})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+      .then(function(res){
+        if(res.ok){ f.msg.value=''; f.email.value=''; note.textContent=ok[Math.floor(Math.random()*ok.length)]; }
+        else { note.className='fb-note err'; note.textContent=(res.d&&res.d.error)||'Something went wrong. The model is investigating.'; }
+      })
+      .catch(function(){ note.className='fb-note err'; note.textContent='Could not reach the model. It may be in a meeting.'; })
+      .then(function(){ btn.disabled=false; });
   });
 })();
 </script>

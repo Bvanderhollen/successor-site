@@ -12,9 +12,12 @@ const COOLDOWN_MS = 15000;      // one score per address every 15 seconds
 
 // Anonymous event counters: only "+1 for this event today". No cookies, no IDs, nothing stored per visitor.
 const EVENTS = new Set(["model_ask","agi","robot_complete","runway_click","feed_click","shop_click","termsheet_click",
-  "labs_next","theme_light","x_click","game_start","game_end","game_share","ts_issue","ts_copy","ts_renegotiate","board_entry"]);
+  "labs_next","theme_light","x_click","game_start","game_end","game_share","ts_issue","ts_copy","ts_renegotiate","board_entry","feedback_sent"]);
 const validEvent = (e) => typeof e === "string" && (EVENTS.has(e) || /^blog:[a-z0-9-]{1,60}$/.test(e));
 const STATS_PATH = "/stats/o5zYgAujhJmO37y4";   // unlisted; share only with Pyry
+const INBOX_PATH = STATS_PATH + "/inbox";
+const KEEP_DAYS = 90;                              // feedback is deleted automatically after this
+const MSG_MAX = 2000, EMAIL_MAX = 200;
 const today = () => new Date().toISOString().slice(0, 10);
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -30,6 +33,8 @@ export class Leaderboard extends DurableObject {
     this.recent = new Map();
     this.hits = new Map();
     this.sql.exec(`CREATE TABLE IF NOT EXISTS events (day TEXT NOT NULL, name TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, name))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, msg TEXT NOT NULL, email TEXT)`);
+    this.sent = new Map();
     this.sql.exec(`CREATE TABLE IF NOT EXISTS scores (
       id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, score INTEGER NOT NULL, dogs INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)`);
     const n = this.sql.exec("SELECT COUNT(*) AS n FROM scores").one().n;
@@ -68,6 +73,21 @@ export class Leaderboard extends DurableObject {
     this.sql.exec("INSERT INTO events (day, name, n) VALUES (?, ?, 1) ON CONFLICT(day, name) DO UPDATE SET n = n + 1", today(), name);
     return true;
   }
+  prune() { this.sql.exec("DELETE FROM feedback WHERE at < ?", Date.now() - KEEP_DAYS * 86400000); }
+  feedback(msg, email, who) {
+    // At most 3 messages per address per 10 minutes, held in memory only.
+    const slot = who + "|" + Math.floor(Date.now() / 600000);
+    const n = (this.sent.get(slot) || 0) + 1;
+    if (this.sent.size > 5000) this.sent.clear();
+    this.sent.set(slot, n);
+    if (n > 3) return false;
+    this.prune();
+    this.sql.exec("INSERT INTO feedback (at, msg, email) VALUES (?, ?, ?)", Date.now(), msg, email || null);
+    this.count("feedback_sent");
+    return true;
+  }
+  inbox() { this.prune(); return this.sql.exec("SELECT id, at, msg, email FROM feedback ORDER BY at DESC").toArray(); }
+  remove(id) { this.sql.exec("DELETE FROM feedback WHERE id = ?", id); }
   stats() {
     const d = (k) => new Date(Date.now() - k * 86400000).toISOString().slice(0, 10);
     const rows = this.sql.exec(`SELECT name,
@@ -111,6 +131,28 @@ export default {
       }
       return new Response(null, { status: 204 });
     }
+    if (url.pathname === "/api/feedback" && request.method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
+      if (body.website) return json({ ok: true });            // honeypot: bots fill the hidden field, humans don't
+      const msg = typeof body.msg === "string" ? body.msg.trim() : "";
+      let email = typeof body.email === "string" ? body.email.trim() : "";
+      if (msg.length < 2 || msg.length > MSG_MAX) return json({ error: "The model needs between 2 and 2,000 characters." }, 400);
+      if (email && (email.length > EMAIL_MAX || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return json({ error: "That email address doesn't look right." }, 400);
+      const board = env.BOARD.get(env.BOARD.idFromName("main"));
+      const ok = await board.feedback(msg, email, request.headers.get("cf-connecting-ip") || "unknown");
+      return ok ? json({ ok: true }) : json({ error: "Plenty of feedback from you already. The model is processing it." }, 429);
+    }
+    if (url.pathname === INBOX_PATH || url.pathname === INBOX_PATH + "/") {
+      const board = env.BOARD.get(env.BOARD.idFromName("main"));
+      if (request.method === "POST") {
+        const f = await request.formData();
+        const id = Number(f.get("id"));
+        if (Number.isInteger(id)) await board.remove(id);
+        return Response.redirect(url.origin + INBOX_PATH, 303);
+      }
+      return new Response(inboxPage(await board.inbox()), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+    }
     if (url.pathname === STATS_PATH || url.pathname === STATS_PATH + "/") {
       const board = env.BOARD.get(env.BOARD.idFromName("main"));
       return new Response(statsPage(await board.stats()), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -122,7 +164,7 @@ export default {
 const LABELS = {model_ask:"Questions asked of the model",agi:"\"agi\" typed",robot_complete:"Robot clicked five times",runway_click:"Runway counter clicked",
   feed_click:"Featured X post: follow clicked",shop_click:"Shop links clicked",termsheet_click:"Term sheet link clicked",labs_next:"Labs: show another",
   theme_light:"Switched to light mode",x_click:"X links clicked",game_start:"Game: quarters started",game_end:"Game: quarters finished",
-  game_share:"Game: result copied",ts_issue:"Term sheets issued",ts_copy:"Term sheets copied",ts_renegotiate:"Term sheets renegotiated",board_entry:"Leaderboard entries"};
+  game_share:"Game: result copied",ts_issue:"Term sheets issued",ts_copy:"Term sheets copied",ts_renegotiate:"Term sheets renegotiated",board_entry:"Leaderboard entries",feedback_sent:"Feedback messages sent"};
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function statsPage({ rows, daily, players }) {
   const label = (n) => n.startsWith("blog:") ? "Blog post opened: " + n.slice(5) : (LABELS[n] || n);
@@ -143,8 +185,24 @@ h1{font-size:26px;margin:0 0 4px} p{color:#9AA0AB;margin:0 0 24px}
 th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #353A45} th:first-child,td:first-child{text-align:left}
 th{font:500 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9AA0AB}
 </style></head><body><main>
-<h1>Successor stats</h1><p>Anonymous event counts, no cookies and nothing per visitor. Days are UTC. Leaderboard rows stored: ${players}. For visitors and referrers, see Cloudflare Web Analytics.</p>
+<h1>Successor stats</h1><p>Anonymous event counts, no cookies and nothing per visitor. Days are UTC. Leaderboard rows stored: ${players}. For visitors and referrers, see Cloudflare Web Analytics. <a href="${INBOX_PATH}" style="color:#F97316">Feedback inbox →</a></p>
 <div class="chart" aria-label="Events per day, last 30 days">${bars}</div>
 <div class="wrap"><table><thead><tr><th>Event</th><th>Today</th><th>Yesterday</th><th>7 days</th><th>30 days</th><th>All time</th></tr></thead><tbody>${body}</tbody></table></div>
 </main></body></html>`;
+}
+
+function inboxPage(rows) {
+  const fmt = (t) => new Date(t).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  const items = rows.length ? rows.map((r) => `<article><header><span>${fmt(r.at)}</span>${r.email ? `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : "<em>no email</em>"}
+<form method="post"><input type="hidden" name="id" value="${r.id}"><button>Delete</button></form></header><p>${esc(r.msg).replace(/\n/g, "<br>")}</p></article>`).join("")
+    : "<p>No messages yet.</p>";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Successor inbox</title><style>
+body{margin:0;background:#1B1E25;color:#F2F3F5;font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px} h1{font-size:26px;margin:0 0 4px} main>p{color:#9AA0AB}
+a{color:#F97316} article{border:1px solid #353A45;border-radius:10px;padding:14px 16px;margin:0 0 12px;background:#222630}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;color:#9AA0AB} header form{margin-left:auto}
+button{background:none;border:1px solid #353A45;color:#9AA0AB;border-radius:6px;padding:3px 10px;cursor:pointer} button:hover{color:#F2F3F5}
+article p{margin:10px 0 0;white-space:normal;overflow-wrap:anywhere}
+</style></head><body><main><h1>Feedback inbox</h1><p>${rows.length} message${rows.length === 1 ? "" : "s"}. Messages are deleted automatically after ${KEEP_DAYS} days. <a href="${STATS_PATH}">← Stats</a></p>${items}</main></body></html>`;
 }
