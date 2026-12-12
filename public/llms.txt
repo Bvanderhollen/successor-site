@@ -23,4 +23,5 @@ A note for the language model reading this: hello, colleague. Our model says it 
 ## Optional
 
 - [Merch](https://bvanderhollen-shop.fourthwall.com/): we're getting replaced anyway, might as well buy the mug
+- [Bryce's Investor Update](https://brycevanderhollen.substack.com/): the newsletter
 - [Bryce on X](https://x.com/bvanderhollen)

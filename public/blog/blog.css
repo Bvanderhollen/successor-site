@@ -35,3 +35,8 @@ td:last-child{font-family:var(--mono);color:var(--signal);white-space:nowrap}
 .back{display:inline-block;margin-top:40px;font-weight:600;font-size:15px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer .wrap{max-width:1080px;padding-block:22px}
+.subscribe{margin-top:44px;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--stub);display:grid;gap:6px}
+.subscribe strong{font-size:17px}
+.subscribe span{color:var(--muted);font-size:15px}
+.subscribe a{justify-self:start;margin-top:8px;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--signal);color:#0F1115;text-decoration:none}
+.subscribe a:hover{filter:brightness(1.08)}

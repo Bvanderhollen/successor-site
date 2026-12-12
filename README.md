@@ -23,3 +23,6 @@ The homepage `#contact` form posts to `/api/feedback`. Messages are stored in th
 (`feedback` table) and deleted automatically after 90 days. Spam protection: a hidden `website`
 honeypot field and at most 3 messages per IP per 10 minutes (IP held in memory only).
 Read and delete messages at the unlisted inbox: `<stats path>/inbox` (linked from the stats page).
+
+## Newsletter
+Bryce's Investor Update lives at https://brycevanderhollen.substack.com/. Every blog post ends with the `.subscribe` box (copy it from an existing post); clicks count as `substack_click`.

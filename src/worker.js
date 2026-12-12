@@ -12,7 +12,7 @@ const COOLDOWN_MS = 15000;      // one score per address every 15 seconds
 
 // Anonymous event counters: only "+1 for this event today". No cookies, no IDs, nothing stored per visitor.
 const EVENTS = new Set(["model_ask","agi","robot_complete","runway_click","feed_click","shop_click","termsheet_click",
-  "labs_next","theme_light","x_click","game_start","game_end","game_share","ts_issue","ts_copy","ts_renegotiate","board_entry","feedback_sent"]);
+  "labs_next","theme_light","x_click","game_start","game_end","game_share","ts_issue","ts_copy","ts_renegotiate","board_entry","feedback_sent","substack_click"]);
 const validEvent = (e) => typeof e === "string" && (EVENTS.has(e) || /^blog:[a-z0-9-]{1,60}$/.test(e));
 const STATS_PATH = "/stats/o5zYgAujhJmO37y4";   // unlisted; share only with Pyry
 const INBOX_PATH = STATS_PATH + "/inbox";
@@ -164,7 +164,7 @@ export default {
 const LABELS = {model_ask:"Questions asked of the model",agi:"\"agi\" typed",robot_complete:"Robot clicked five times",runway_click:"Runway counter clicked",
   feed_click:"Featured X post: follow clicked",shop_click:"Shop links clicked",termsheet_click:"Term sheet link clicked",labs_next:"Labs: show another",
   theme_light:"Switched to light mode",x_click:"X links clicked",game_start:"Game: quarters started",game_end:"Game: quarters finished",
-  game_share:"Game: result copied",ts_issue:"Term sheets issued",ts_copy:"Term sheets copied",ts_renegotiate:"Term sheets renegotiated",board_entry:"Leaderboard entries",feedback_sent:"Feedback messages sent"};
+  game_share:"Game: result copied",ts_issue:"Term sheets issued",ts_copy:"Term sheets copied",ts_renegotiate:"Term sheets renegotiated",board_entry:"Leaderboard entries",feedback_sent:"Feedback messages sent",substack_click:"Substack subscribe clicked"};
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function statsPage({ rows, daily, players }) {
   const label = (n) => n.startsWith("blog:") ? "Blog post opened: " + n.slice(5) : (LABELS[n] || n);
