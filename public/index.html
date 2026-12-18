@@ -53,6 +53,13 @@ nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:14px;font-
 nav a{text-decoration:none;color:var(--muted)} nav a:hover,nav a:focus-visible{color:var(--ink)}
 .btn{display:inline-block;font:600 14px/1 var(--body);padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;border:1px solid var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink)}
+.subband{border-bottom:1px solid var(--line)}
+section.block.subband .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.subband .wrap>div{flex:1 1 420px} .subband h2{margin:6px 0 8px} .subband .lead{margin:0;max-width:52ch}
+.subband .subbtn{flex:none}
+.subbtn{background:var(--signal);border-color:var(--signal);color:#0F1115;font-size:16px;padding:15px 24px}
+.subbtn:hover{filter:brightness(1.08)}
+
 .btn:focus-visible,nav a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding-block:72px 56px}
@@ -349,6 +356,15 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:1
     <div class="runway-note" id="runway-note" aria-live="polite"></div>
   </div>
   <p>Live from the finance team. Updates itself, unlike the finance team.<br><a href="/term-sheet/" style="color:#F97316;font-weight:600">Get a term sheet from Successor Fund I →</a><br><a href="/blog/" style="color:#C9CDD4">Read the investor updates</a></p>
+</div></section>
+
+<section class="block subband" id="updates" aria-label="Investor updates by email"><div class="wrap">
+  <div>
+    <div class="eyebrow">Investor updates</div>
+    <h2>Get the updates before the board does.</h2>
+    <p class="lead">Roughly weekly, by email. Highlights, metrics, the occasional leaked memo. The model reads them first.</p>
+  </div>
+  <a class="btn subbtn" href="https://brycevanderhollen.substack.com/subscribe" data-track="substack_click">Subscribe on Substack</a>
 </div></section>
 
 <section class="block" id="careers"><div class="wrap">
