@@ -47,6 +47,7 @@ canvas{display:block;width:100%;height:auto;cursor:crosshair}
 .overlay .box{display:grid;gap:12px;justify-items:center;max-width:440px}
 .overlay h2{font:800 28px/1.1 var(--display);margin:0;letter-spacing:-.02em}
 .overlay p{margin:0;color:var(--muted)}
+.subline{margin:16px 0 20px;text-align:center;color:var(--muted)} .subline[hidden]{display:none} .subline a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .btn{font:600 15px/1 var(--body);padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
@@ -92,6 +93,7 @@ footer .wrap{padding-block:22px}
       </div>
     </div>
   </div>
+  <p class="subline" id="subline" hidden>Your performance has been noted. <a href="https://brycevanderhollen.substack.com/subscribe" data-track="substack_click">Get the investor updates by email →</a></p>
   <section class="board" aria-labelledby="board-title">
     <div class="eyebrow">Leaderboard</div>
     <h2 id="board-title">Top succeeders this quarter</h2>
@@ -327,7 +329,7 @@ function endGame(byBryce){
     (st.score>=25?'The board is thrilled.':st.score>=12?'The board is cautiously thrilled.':'The board would like a word.');
   $('start').textContent='Start another quarter';
   $('share').hidden=false; $('copied').hidden=true;
-  setTimeout(()=>{$('overlay').hidden=false;},700);
+  setTimeout(()=>{$('overlay').hidden=false; $('subline').hidden=false;},700);
   track('game_end'); submitScore(st.score, dogs);
 }
 // ---------- leaderboard ----------

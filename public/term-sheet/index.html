@@ -63,6 +63,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 .sheet .sig{border-top:1px solid var(--sheet-ink);padding-top:6px;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--sheet-muted)}
 .sheet .sig b{display:block;font:italic 400 22px/1.2 var(--serif);text-transform:none;letter-spacing:0;color:var(--sheet-ink);margin-bottom:4px;min-height:1.2em}
 .sheet .foot{margin-top:22px;font:12px/1.5 var(--body);color:var(--sheet-muted)}
+.subline{margin:18px 0 0;color:var(--muted)} .subline[hidden]{display:none} .subline a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .copied{color:var(--muted);font-size:14px;min-height:1.4em;margin:0}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer .wrap{padding-block:22px}
@@ -83,7 +84,10 @@ footer .wrap{padding-block:22px}
       <button class="btn ghost" type="button" id="ts-copy">Copy as text</button>
       <p class="copied" id="ts-copied" aria-live="polite"></p>
     </form>
-    <article class="sheet" id="sheet" aria-live="polite"></article>
+    <div>
+      <article class="sheet" id="sheet" aria-live="polite"></article>
+      <p class="subline" id="subline" hidden>You're now in our portfolio. <a href="https://brycevanderhollen.substack.com/subscribe" data-track="substack_click">Investors get updates by email →</a></p>
+    </div>
   </div>
 </main>
 <footer><div class="wrap">© Successor. Successor AI is a fictional company and Bryce Vanderhollen is a fictional character. This site is satire, and this is not an offer of anything.</div></footer>
@@ -140,8 +144,8 @@ footer .wrap{padding-block:22px}
     lines.push('','Get yours: successorai.net/term-sheet');
     return lines.join('\n');
   }
-  $('ts-form').addEventListener('submit',function(e){ e.preventDefault(); track('ts_issue'); build(); });
-  $('ts-again').addEventListener('click',function(){ track('ts_renegotiate'); build(); });
+  $('ts-form').addEventListener('submit',function(e){ e.preventDefault(); track('ts_issue'); build(); $('subline').hidden=false; });
+  $('ts-again').addEventListener('click',function(){ track('ts_renegotiate'); build(); $('subline').hidden=false; });
   $('ts-copy').addEventListener('click',function(){ track('ts_copy');
     var txt=asText();
     try{ navigator.clipboard.writeText(txt).then(function(){ $('ts-copied').textContent='Copied. Screenshots also work.'; },function(){ $('ts-copied').textContent='Copying was blocked. A screenshot works too.'; }); }
