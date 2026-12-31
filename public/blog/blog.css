@@ -42,3 +42,10 @@ footer .wrap{max-width:1080px;padding-block:22px}
 .subscribe a:hover{filter:brightness(1.08)}
 article table.roadmap td:nth-child(2){white-space:normal;font-family:inherit;color:inherit}
 article table.roadmap td:nth-child(1){white-space:nowrap}
+.sub{font-size:20px;line-height:1.4;color:var(--muted);margin:0 0 14px}
+.essay .epi{margin:0 0 28px;padding:0 0 0 16px;border-left:3px solid var(--line);color:var(--muted)} .essay .epi p{margin:0}
+.essay sup{line-height:0;font-size:.7em} .essay a.fn{color:var(--signal);text-decoration:none;padding:0 2px;font-weight:600}
+.essay .notes{border-top:1px solid var(--line);margin:24px 0 40px;padding-top:14px;font-size:15px;line-height:1.55;color:var(--muted)}
+.essay .note{display:grid;grid-template-columns:28px 1fr;margin:0 0 8px;scroll-margin-top:16px} .essay .note>a{color:var(--signal);text-decoration:none;font-weight:600;font-size:13px;line-height:23px}
+.essay .note p{margin:0 0 8px;font-size:15px;line-height:1.55} .essay .note:target{color:var(--ink)}
+.essay .qs{padding-left:28px;margin:0 0 20px} .essay .qs li{margin:0 0 10px;padding-left:4px}
